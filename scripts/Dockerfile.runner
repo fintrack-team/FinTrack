@@ -1,4 +1,4 @@
-FROM node:24-alpine
+FROM node:25-alpine
 COPY package.json /tmp/package.json
 RUN corepack enable && \
     PNPM_VERSION=$(node -e "process.stdout.write(require('/tmp/package.json').packageManager.split('@')[1])") && \
