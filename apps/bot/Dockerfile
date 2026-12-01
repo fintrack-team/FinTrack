@@ -1,4 +1,4 @@
-FROM node:24-alpine AS base
+FROM node:25-alpine AS base
 WORKDIR /app
 RUN npm install -g npm@latest && \
     mkdir -p /tmp/patch && cd /tmp/patch && npm init -y && \
@@ -36,7 +36,7 @@ COPY --from=builder /app ./
 RUN pnpm --filter fintrack-bot deploy --prod /deploy
 
 # ── runner ────────────────────────────────────────────────────────────────────
-FROM node:24-alpine AS runner
+FROM node:25-alpine AS runner
 WORKDIR /app
 RUN npm install -g npm@latest && \
     mkdir -p /tmp/patch && cd /tmp/patch && npm init -y && \
